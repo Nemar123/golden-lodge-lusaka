@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Golden Lodge - Lusaka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Golden Lodge Lusaka</h1>
+    <p>Comfort, Peace & Zambian Hospitality</p>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Rooms</a>
+      <a href="#">Gallery</a>
+      <a href="#">Book Now</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Your Home Away From Home in Lusaka</h2>
+    <p>Clean rooms, fast Wi-Fi, delicious food - from K400 per night</p>
+    <button>Book Your Room Now</button>
+  </section>
+
+  <section class="rooms">
+    <h2>Our Rooms</h2>
+    <div class="room-card">
+      <h3>Standard Room - K400 / night</h3>
+      <p>1 Double Bed, TV, Wi-Fi, Breakfast included</p>
+    </div>
+    <div class="room-card">
+      <h3>Deluxe Room - K600 / night</h3>
+      <p>King Bed, AC, Fridge, TV, Wi-Fi, Breakfast</p>
+    </div>
+    <div class="room-card">
+      <h3>Family Suite - K1000 / night</h3>
+      <p>2 Bedrooms, Kitchen, Lounge, Perfect for families</p>
+    </div>
+  </section>
+   <section class="gallery">
+    <h2>Gallery</h2>
+    <p>See our beautiful rooms and gardens</p>
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400" width="300">
+    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" width="300">
+    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400" width="300">
+  </section>
+  <section class="booking">
+    <h2>Book Your Stay</h2>
+    <form onsubmit="sendToWhatsApp(event)">
+      <label>Your Name:</label><br>
+      <input type="text" id="name" placeholder="e.g. Chanda Mwansa" required><br><br>
+      
+      <label>Phone / WhatsApp:</label><br>
+      <input type="text" id="phone" placeholder="0977..." required><br><br>
+      
+      <label>Check-in Date:</label><br>
+      <input type="date" id="checkin" required><br><br>
+      
+      <label>Check-out Date:</label><br>
+      <input type="date" id="checkout" required><br><br>
+      
+      <label>Room Type:</label><br>
+      <select id="room">
+        <option>Standard Room - K400</option>
+        <option>Deluxe Room - K600</option>
+        <option>Family Suite - K1000</option>
+      </select><br><br>
+      
+      <button type="submit">Request Booking on WhatsApp</button>
+    </form>
+    <p><small>We will confirm on WhatsApp!</small></p>
+  </section>
+
+  <script>
+  function sendToWhatsApp(event) {
+    event.preventDefault();
+    let name = document.getElementById('name').value;
+    let phone = document.getElementById('phone').value;
+    let checkin = document.getElementById('checkin').value;
+    let checkout = document.getElementById('checkout').value;
+    let room = document.getElementById('room').value;
+
+    let message = "Hello Golden Lodge Lusaka! I want to book:%0A%0A" +
+      "Name: " + name + "%0A" +
+      "Phone: " + phone + "%0A" +
+      "Check-in: " + checkin + "%0A" +
+      "Check-out: " + checkout + "%0A" +
+      "Room: " + room;
+
+    window.open("https://wa.me/260971081934?text=" + message, "_blank");
+  }
+  </script>
+
+
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Plot 123, Independence Avenue, Lusaka</p>
+    <p>📞 +260 971081934</p>
+    <p>📧 info@GoldenLodge.co.zm</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Golden Lodge Lusaka. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
