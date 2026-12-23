@@ -9,13 +9,39 @@
   <header>
     <h1>Golden Lodge Lusaka</h1>
     <p>Comfort, Peace & Zambian Hospitality</p>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Rooms</a>
-      <a href="#">Gallery</a>
-      <a href="#">Book Now</a>
-      <a href="#">Contact</a>
-    </nav>
+    <style>
+.menu-container { position: relative; display: flex; justify-content: space-between; align-items: center; background: #2c1e0f; padding: 12px 20px; }
+.logo { color: white; font-weight: bold; font-size: 20px; }
+.dots-btn { background: none; border: none; color: white; font-size: 28px; cursor: pointer; letter-spacing: 2px; }
+.dropdown { display: none; position: absolute; right: 15px; top: 55px; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); min-width: 180px; z-index: 999; overflow: hidden; }
+.dropdown a { display: block; padding: 14px 18px; color: #333; text-decoration: none; border-bottom: 1px solid #eee; font-weight: bold; }
+.dropdown a:hover { background: #f8f5f0; }
+.dropdown.show { display: block; }
+</style>
+
+<div class="menu-container">
+  <div class="logo">Golden Lodge</div>
+  <button class="dots-btn" onclick="toggleMenu()">⋮</button>
+  <div class="dropdown" id="myMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="gallery.html">📸 Gallery</a>
+    <a href="booking.html">📅 Book Now</a>
+    <a href="index.html#contact">📞 Contact</a>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("myMenu").classList.toggle("show");
+}
+// Close menu if you click outside
+window.onclick = function(e){
+  if(!e.target.matches('.dots-btn')){
+    var menu = document.getElementById("myMenu");
+    if(menu && menu.classList.contains('show')) menu.classList.remove('show');
+  }
+}
+</script>
   </header>
 
   <section class="hero">
@@ -46,32 +72,7 @@
     <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" width="300">
     <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400" width="300">
   </section>
-  <section class="booking">
-    <h2>Book Your Stay</h2>
-    <form onsubmit="sendToWhatsApp(event)">
-      <label>Your Name:</label><br>
-      <input type="text" id="name" placeholder="e.g. Chanda Mwansa" required><br><br>
-      
-      <label>Phone / WhatsApp:</label><br>
-      <input type="text" id="phone" placeholder="0977..." required><br><br>
-      
-      <label>Check-in Date:</label><br>
-      <input type="date" id="checkin" required><br><br>
-      
-      <label>Check-out Date:</label><br>
-      <input type="date" id="checkout" required><br><br>
-      
-      <label>Room Type:</label><br>
-      <select id="room">
-        <option>Standard Room - K400</option>
-        <option>Deluxe Room - K600</option>
-        <option>Family Suite - K1000</option>
-      </select><br><br>
-      
-      <button type="submit">Request Booking on WhatsApp</button>
-    </form>
-    <p><small>We will confirm on WhatsApp!</small></p>
-  </section>
+  
 
   <script>
   function sendToWhatsApp(event) {
