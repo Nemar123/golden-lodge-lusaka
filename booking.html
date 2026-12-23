@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now - Golden Lodge</title>
+<style>
+ body{font-family:Arial; margin:0; background:#f8f5f0;}
+ nav{background:#2c1e0f; padding:15px; text-align:center;}
+ nav a{color:white; text-decoration:none; margin:0 12px; font-weight:bold;}
+ .form-box{max-width:500px; margin:30px auto; background:white; padding:25px; border-radius:12px;}
+ input, select{width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;}
+ button{width:100%; padding:14px; background:#2c1e0f; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="booking.html">Book Now</a>
+</nav>
+<div class="form-box">
+<h2>Book Your Room</h2>
+<form name="booking" method="POST" data-netlify="true" onsubmit="sendToWhatsApp(event)">
+<input type="hidden" name="form-name" value="booking">
+<input type="text" id="name" name="name" placeholder="Your Name" required>
+<input type="text" id="phone" name="phone" placeholder="Phone e.g. 0977..." required>
+<input type="date" id="checkin" name="checkin" required>
+<input type="date" id="checkout" name="checkout" required>
+<select id="room" name="room">
+<option>Standard Room - K400</option>
+<option>Deluxe Room - K600</option>
+<option>Family Suite - K1000</option>
+</select>
+<button type="submit">Book on WhatsApp</button>
+</form>
+</div>
+<script>
+function sendToWhatsApp(event){
+ event.preventDefault();
+ let name=document.getElementById("name").value;
+ let phone=document.getElementById("phone").value;
+ let checkin=document.getElementById("checkin").value;
+ let checkout=document.getElementById("checkout").value;
+ let room=document.getElementById("room").value;
+ let form=event.target;
+ fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()});
+ let msg=`New Booking!%0AName: ${name}%0APhone: ${phone}%0ACheck-in: ${checkin}%0ACheck-out: ${checkout}%0ARoom: ${room}`;
+ window.open(`https://wa.me/260977000000?text=${msg}`,"_blank");
+ alert("Booking saved!");
+}
+</script>
+</body>
+</html>
